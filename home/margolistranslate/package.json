@@ -1,0 +1,32 @@
+{
+  "name": "margolistranslate",
+  "version": "1.0.0",
+  "description": "",
+  "main": "meet-bot.js",
+  "scripts": {
+    "start": "node realtime-server.js",
+    "start:server": "node realtime-server.js",
+    "start:bot": "node meet-bot.js",
+    "start:bot:headless": "PUPPETEER_HEADLESS=new node meet-bot.js",
+    "start:ui": "node config-ui.js",
+    "start:all": "concurrently -k -n UI,SERVER,BOT -c cyan,green,magenta \"npm run start:ui\" \"npm run start:server\" \"npm run start:bot\"",
+    "start:all:headless": "concurrently -k -n UI,SERVER,BOT -c cyan,green,magenta \"npm run start:ui\" \"npm run start:server\" \"npm run start:bot:headless\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "node-pre-gyp": "^0.17.0",
+    "openai": "^6.8.1",
+    "puppeteer": "^24.29.1",
+    "wrtc": "^0.4.7",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
